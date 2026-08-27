@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Ambis</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #182230;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e5eaf1;
+    padding: 25px 18px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-bottom: 35px;
+}
+
+.menu-title {
+    font-size: 12px;
+    color: #718096;
+    margin: 20px 15px 10px;
+}
+
+.menu button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 7px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: #4a5568;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.menu button:hover,
+.menu button.active {
+    background: #edf4ff;
+    color: #2563eb;
+}
+
+/* MAIN */
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.page-title h1 {
+    font-size: 30px;
+}
+
+.page-title p {
+    margin-top: 7px;
+    color: #6b7280;
+}
+
+/* PROFILE */
+.profile-area {
+    position: relative;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    color: #182230;
+    padding: 10px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4e91ff, #795cff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.verified {
+    color: #3395ff;
+}
+
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: 58px;
+    width: 290px;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 16px;
+    overflow: hidden;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+.profile-header {
+    padding: 20px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.profile-name {
+    font-size: 17px;
+    font-weight: bold;
+    color:#182230;
+}
+
+.owner {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #fff7db;
+    color: #ffc83d;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.profile-item {
+    padding: 15px 20px;
+    cursor: pointer;
+    color: #364152;
+}
+
+.profile-item:hover {
+    background: #f1f5f9;
+}
+
+.logout {
+    color: #ff6868;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.card-label {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.card-value {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.card-icon {
+    float: right;
+    font-size: 27px;
+}
+
+/* CONTENT GRID */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 22px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 17px;
+    padding: 25px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 20px;
+    color:#182230;
+}
+
+.add-button {
+    border: none;
+    background: #397cff;
+    color: #ffffff;
+    padding: 11px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-button:hover {
+    background: #2869e5;
+}
+
+/* TASK */
+.task {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 5px;
+    border-top: 1px solid #e8edf3;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-name {
+    font-size: 15px;
+    color:#182230;
+}
+
+.task.completed .task-name {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.task-date {
+    color: #7b8798;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.delete-btn {
+    border: none;
+    background: transparent;
+    color: #ff6464;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* STREAK */
+.streak-box {
+    text-align: center;
+    padding: 25px;
+    border-radius: 15px;
+    background: #f8fafc;
+}
+
+.fire {
+    font-size: 65px;
+    filter: grayscale(1);
+    transition: .3s;
+}
+
+.fire.active {
+    filter: none;
+    animation: firePulse 1.2s infinite alternate;
+}
+
+@keyframes firePulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+.streak-number {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.streak-text {
+    color: #6b7280;
+}
+
+/* LEVEL COLORS */
+.level10 {
+    color: #4f9cff;
+}
+
+.level50 {
+    color: #ff4444;
+}
+
+.level100 {
+    color: #ff4b68;
+    text-shadow: 0 0 15px #ff1744;
+}
+
+.level200 {
+    color: #ffffff;
+    text-shadow: 0 0 15px #ffffff;
+}
+
+/* BADGES */
+.badges {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.badge {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 16px;
+}
+
+.badge.locked {
+    opacity: .45;
+}
+
+.badge-icon {
+    font-size: 30px;
+}
+
+.badge-name {
+    margin-top: 8px;
+    font-weight: bold;
+    color:#182230;
+}
+
+.badge-requirement {
+    color: #718096;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.claim-button {
+    width: 100%;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    background: #397cff;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.claim-button:disabled {
+    background: #e5e7eb;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.35);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 420px;
+    background: #ffffff;
+    border: 1px solid #2a3a53;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+    color:#182230;
+}
+
+.input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #182230;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.save {
+    background: #397cff;
+    color: #ffffff;
+}
+
+.cancel {
+    background: #e2e8f0;
+    color: #ffffff;
+}
+
+
+/* PROGRESS INSIGHTS */
+.progress-panel { margin-top: 22px; }
+.progress-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; }
+.progress-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:18px; }
+.progress-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.progress-bar { height:11px; background:#e8edf3; border-radius:99px; overflow:hidden; }
+.progress-fill { height:100%; width:0; background:linear-gradient(90deg,#2563eb,#60a5fa); border-radius:99px; transition:width .45s ease; }
+.progress-mini { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.mini-stat { padding:13px; border-radius:12px; background:#fff; border:1px solid #e5eaf1; }
+.mini-stat b { display:block; font-size:19px; margin-top:4px; }
+.mini-label { color:#718096; font-size:12px; }
+.motivation { margin-top:14px; padding:13px 15px; border-radius:12px; background:#eff6ff; color:#1e40af; font-size:13px; }
+@media(max-width:800px){ .progress-grid{grid-template-columns:1fr;} }
+
+/* RESPONSIVE */
+@media(max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 70px;
+        padding: 15px 8px;
+    }
+
+    .logo {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .logo::after {
+        content: "RA";
+        font-size: 20px;
+    }
+
+    .menu button {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 70px;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">Ruang Ambis</div>
+
+    <div class="menu">
+
+        <button class="active">🏠 &nbsp; Beranda</button>
+        <button>☑️ &nbsp; Tugas Saya</button>
+        <button>📝 &nbsp; Catatan</button>
+        <button>📅 &nbsp; Kalender</button>
+        <button onclick="scrollToProgress()">📊 &nbsp; Statistik</button>
+        <button onclick="scrollToBadges()">🏆 &nbsp; Event & Badges</button>
+
+        <div class="menu-title">AKUN</div>
+
+        <button onclick="toggleProfile()">👤 &nbsp; Akun Anda</button>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+<main class="main">
+
+    <div class="topbar">
+
+        <div class="page-title">
+            <h1>Selamat datang kembali 👋</h1>
+            <p>Terus fokus dan selesaikan apa yang sudah kamu mulai!</p>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="profile-area">
+
+            <button class="profile-button" onclick="toggleProfile()">
+
+                <div class="avatar">R</div>
+
+                <span>
+                    Raditya Pramudita
+                    <span class="verified">✔</span>
+                </span>
+
+                <span>⌄</span>
+
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+
+                <div class="profile-header">
+
+                    <div class="profile-name">
+                        Raditya Pramudita
+                        <span class="verified">✔</span>
+                    </div>
+
+                    <span class="owner">👑 OWNER</span>
+
+                </div>
+
+                <div class="profile-item">
+                    👤 Profil Saya
+                </div>
+
+                <div class="profile-item" onclick="scrollToBadges()">
+                    🏆 Badges Saya
+                </div>
+
+                <div class="profile-item" onclick="scrollToStreak()">
+                    🔥 Streak
+                </div>
+
+                <div class="profile-item">
+                    ⚙️ Pengaturan
+                </div>
+
+                <div class="profile-item logout">
+                    🚪 Keluar
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <section class="cards">
+
+        <div class="card">
+            <span class="card-icon">📋</span>
+            <div class="card-label">Total Tugas</div>
+            <div class="card-value" id="totalTasks">0</div>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">✅</span>
+            <div class="card-label">Tugas Selesai</div>
+            <div class="card-value" id="completedTasks">0</div>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">📈</span>
+            <div class="card-label">Progress</div>
+            <div class="card-value" id="progress">0%</div>
+        </div>
+
+        <div class="card">
+            <span class="card-icon">🏆</span>
+            <div class="card-label">Badge Diklaim</div>
+            <div class="card-value" id="claimedCount">0</div>
+        </div>
+
+    </section>
+
+
+    <div class="content-grid">
+
+        <!-- TASKS -->
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>📋 Tugas Saya</h2>
+
+                <button class="add-button" onclick="openModal()">
+                    + Tambah Tugas
+                </button>
+
+            </div>
+
+            <div id="taskList"></div>
+
+        </section>
+
+
+        <!-- RIGHT COLUMN -->
+        <div>
+
+            <!-- STREAK -->
+            <section class="panel" id="streakSection">
+
+                <div class="panel-header">
+                    <h2>🔥 Streak</h2>
+                </div>
+
+                <div class="streak-box">
+
+                    <div class="fire" id="fire">🔥</div>
+
+                    <div class="streak-number" id="streakNumber">
+                        0
+                    </div>
+
+                    <div class="streak-text">
+                        Hari berturut-turut
+                    </div>
+
+                    <br>
+
+                    <strong id="streakLevel">
+                        Belum ada level
+                    </strong>
+
+                    <p id="streakDescription"
+                       style="color:#7e8a9e;margin-top:8px;font-size:13px;">
+                        Buka aplikasi setiap hari untuk membangun streak.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <br>
+
+
+            <!-- BADGES -->
+            <section class="panel" id="badgesSection">
+
+                <div class="panel-header">
+                    <h2>🏆 Event & Badges</h2>
+                </div>
+
+                <div class="badges">
+
+                    <div class="badge" id="badge10">
+
+                        <div class="badge-icon">🌱</div>
+
+                        <div class="badge-name">
+                            Pemula
+                        </div>
+
+                        <div class="badge-requirement">
+                            10 tugas selesai
+                        </div>
+
+                        <button class="claim-button"
+                                onclick="claimBadge(10)"
+                                id="claim10">
+                            🔒 Belum memenuhi
+                        </button>
+
+                    </div>
+
+
+                    <div class="badge" id="badge30">
+
+                        <div class="badge-icon">🚀</div>
+
+                        <div class="badge-name">
+                            Awal Ambis
+                        </div>
+
+                        <div class="badge-requirement">
+                            30 tugas selesai
+                        </div>
+
+                        <button class="claim-button"
+                                onclick="claimBadge(30)"
+                                id="claim30">
+                            🔒 Belum memenuhi
+                        </button>
+
+                    </div>
+
+
+                    <div class="badge" id="badge50">
+
+                        <div class="badge-icon">🔥</div>
+
+                        <div class="badge-name">
+                            Ambis
+                        </div>
+
+                        <div class="badge-requirement">
+                            50 tugas selesai
+                        </div>
+
+                        <button class="claim-button"
+                                onclick="claimBadge(50)"
+                                id="claim50">
+                            🔒 Belum memenuhi
+                        </button>
+
+                    </div>
+
+
+                    <div class="badge" id="badge100">
+
+                        <div class="badge-icon">👑</div>
+
+                        <div class="badge-name">
+                            Sumber Ambis
+                        </div>
+
+                        <div class="badge-requirement">
+                            100 tugas selesai
+                        </div>
+
+                        <button class="claim-button"
+                                onclick="claimBadge(100)"
+                                id="claim100">
+                            🔒 Belum memenuhi
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- PROGRESS INSIGHTS -->
+    <section class="panel progress-panel" id="progressSection">
+        <div class="panel-header">
+            <h2>📊 Progress Kamu</h2>
+        </div>
+
+        <div class="progress-grid">
+            <div class="progress-card">
+                <div class="progress-head">
+                    <strong>Target 100 tugas selesai</strong>
+                    <strong id="targetProgressText">0 / 100</strong>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="targetProgressFill"></div>
+                </div>
+                <div class="motivation" id="motivationText">
+                    Mulai dari satu tugas. Konsistensi kecil tetap dihitung. 🚀
+                </div>
+            </div>
+
+            <div class="progress-mini">
+                <div class="mini-stat">
+                    <span class="mini-label">Belum selesai</span>
+                    <b id="remainingTasks">0</b>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Badge berikutnya</span>
+                    <b id="nextBadgeText">Pemula</b>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Streak saat ini</span>
+                    <b id="progressStreak">0 🔥</b>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-label">Pencapaian</span>
+                    <b id="achievementText">0%</b>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- ADD TASK MODAL -->
+<div class="modal" id="taskModal">
+
+    <div class="modal-box">
+
+        <h2>➕ Tambah Tugas</h2>
+
+        <input
+            type="text"
+            id="taskInput"
+            class="input"
+            placeholder="Contoh: Mengerjakan tugas matematika..."
+        >
+
+        <div class="modal-actions">
+
+            <button class="cancel" onclick="closeModal()">
+                Batal
+            </button>
+
+            <button class="save" onclick="addTask()">
+                Tambahkan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+let tasks = JSON.parse(localStorage.getItem("ruangAmbisTasks")) || [];
+
+let claimedBadges =
+    JSON.parse(localStorage.getItem("ruangAmbisBadges")) || [];
+
+let streakData =
+    JSON.parse(localStorage.getItem("ruangAmbisStreak")) || {
+        streak: 0,
+        lastOpen: null
+    };
+
+
+/* =========================
+   PROFILE
+========================= */
+
+function toggleProfile() {
+
+    const dropdown =
+        document.getElementById("profileDropdown");
+
+    dropdown.classList.toggle("show");
+
+}
+
+
+/* Klik di luar dropdown */
+document.addEventListener("click", function(event) {
+
+    const profile =
+        document.querySelector(".profile-area");
+
+    if (!profile.contains(event.target)) {
+
+        document
+            .getElementById("profileDropdown")
+            .classList.remove("show");
+
+    }
+
+});
+
+
+/* =========================
+   MODAL
+========================= */
+
+function openModal() {
+
+    document
+        .getElementById("taskModal")
+        .classList.add("show");
+
+    document
+        .getElementById("taskInput")
+        .focus();
+
+}
+
+
+function closeModal() {
+
+    document
+        .getElementById("taskModal")
+        .classList.remove("show");
+
+}
+
+
+/* =========================
+   TASK
+========================= */
+
+function addTask() {
+
+    const input =
+        document.getElementById("taskInput");
+
+    const name = input.value.trim();
+
+    if (!name) {
+
+        alert("Tulis nama tugas terlebih dahulu.");
+
+        return;
+
+    }
+
+    tasks.push({
+
+        id: Date.now(),
+
+        name: name,
+
+        completed: false,
+
+        date: new Date().toLocaleDateString("id-ID")
+
+    });
+
+    saveTasks();
+
+    input.value = "";
+
+    closeModal();
+
+    renderTasks();
+
+}
+
+
+function toggleTask(id) {
+
+    const task =
+        tasks.find(t => t.id === id);
+
+    if (!task) return;
+
+    task.completed =
+        !task.completed;
+
+    saveTasks();
+
+    renderTasks();
+
+}
+
+
+function deleteTask(id) {
+
+    tasks =
+        tasks.filter(t => t.id !== id);
+
+    saveTasks();
+
+    renderTasks();
+
+}
+
+
+function saveTasks() {
+
+    localStorage.setItem(
+        "ruangAmbisTasks",
+        JSON.stringify(tasks)
+    );
+
+}
+
+
+/* =========================
+   RENDER TASK
+========================= */
+
+function renderTasks() {
+
+    const list =
+        document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    if (tasks.length === 0) {
+
+        list.innerHTML = `
+            <div style="
+                text-align:center;
+                padding:45px 10px;
+                color:#768398;">
+                Belum ada tugas.<br>
+                Yuk mulai ambis hari ini! 🔥
+            </div>
+        `;
+
+    }
+
+    tasks.forEach(task => {
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "task " +
+            (task.completed ? "completed" : "");
+
+        div.innerHTML = `
+
+            <input
+                type="checkbox"
+                class="task-checkbox"
+                ${task.completed ? "checked" : ""}
+                onchange="toggleTask(${task.id})"
+            >
+
+            <div class="task-info">
+
+                <div class="task-name">
+                    ${escapeHTML(task.name)}
+                </div>
+
+                <div class="task-date">
+                    Dibuat: ${task.date}
+                </div>
+
+            </div>
+
+            <button
+                class="delete-btn"
+                onclick="deleteTask(${task.id})">
+                🗑️
+            </button>
+        `;
+
+        list.appendChild(div);
+
+    });
+
+    updateStatistics();
+
+}
+
+
+/* Mencegah input tugas memasukkan HTML */
+function escapeHTML(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+function updateStatistics() {
+
+    const total =
+        tasks.length;
+
+    const completed =
+        tasks.filter(t => t.completed).length;
+
+    const progress =
+        total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("totalTasks")
+        .textContent = total;
+
+    document.getElementById("completedTasks")
+        .textContent = completed;
+
+    document.getElementById("progress")
+        .textContent = progress + "%";
+
+    document.getElementById("claimedCount")
+        .textContent = claimedBadges.length;
+
+    updateBadges();
+    updateProgressInsights();
+
+}
+
+
+
+function updateProgressInsights() {
+    const completed = tasks.filter(t => t.completed).length;
+    const total = tasks.length;
+    const remaining = Math.max(total - completed, 0);
+    const target = Math.min(completed, 100);
+    const targetPct = Math.min((completed / 100) * 100, 100);
+
+    document.getElementById("remainingTasks").textContent = remaining;
+    document.getElementById("targetProgressText").textContent = `${target} / 100`;
+    document.getElementById("targetProgressFill").style.width = targetPct + "%";
+    document.getElementById("progressStreak").textContent = streakData.streak + " 🔥";
+    document.getElementById("achievementText").textContent =
+        (completed >= 100 ? "100%" : Math.round((completed / 100) * 100) + "%");
+
+    const next = [10, 30, 50, 100].find(n => completed < n);
+    document.getElementById("nextBadgeText").textContent =
+        next ? `${badgeData[next]} (${next - completed} lagi)` : "Semua terbuka!";
+
+    let msg = "Mulai dari satu tugas. Konsistensi kecil tetap dihitung. 🚀";
+    if (completed >= 100) msg = "100 tugas selesai! Kamu sudah menjadi Sumber Ambis. 👑";
+    else if (completed >= 50) msg = "50 tugas selesai! Tinggal lanjutkan menuju Sumber Ambis. 🔥";
+    else if (completed >= 30) msg = "Awal Ambis tercapai! Gas menuju 50 tugas. 🚀";
+    else if (completed >= 10) msg = "Badge Pemula sudah terbuka. Jangan berhenti sekarang! 💪";
+    else if (total > 0) msg = `Kamu sudah mulai. Selesaikan ${10 - completed} tugas lagi untuk badge Pemula.`;
+
+    document.getElementById("motivationText").textContent = msg;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+const badgeData = {
+
+    10: "Pemula",
+
+    30: "Awal Ambis",
+
+    50: "Ambis",
+
+    100: "Sumber Ambis"
+
+};
+
+
+function updateBadges() {
+
+    const completed =
+        tasks.filter(t => t.completed).length;
+
+    [10, 30, 50, 100].forEach(required => {
+
+        const badge =
+            document.getElementById(
+                "badge" + required
+            );
+
+        const button =
+            document.getElementById(
+                "claim" + required
+            );
+
+        const claimed =
+            claimedBadges.includes(required);
+
+        if (claimed) {
+
+            badge.classList.remove("locked");
+
+            button.disabled = true;
+
+            button.textContent =
+                "✅ Sudah Diklaim";
+
+            return;
+
+        }
+
+        if (completed >= required) {
+
+            badge.classList.remove("locked");
+
+            button.disabled = false;
+
+            button.textContent =
+                "🎁 Klaim Badge";
+
+        } else {
+
+            badge.classList.add("locked");
+
+            button.disabled = true;
+
+            const remaining =
+                required - completed;
+
+            button.textContent =
+                "🔒 Butuh " +
+                remaining +
+                " tugas lagi";
+
+        }
+
+    });
+
+}
+
+
+function claimBadge(required) {
+
+    const completed =
+        tasks.filter(t => t.completed).length;
+
+    /* Keamanan tambahan:
+       badge tidak dapat diklaim
+       jika syarat belum terpenuhi.
+    */
+
+    if (completed < required) {
+
+        alert(
+            "Kamu belum memenuhi syarat badge ini!"
+        );
+
+        return;
+
+    }
+
+    if (claimedBadges.includes(required)) {
+
+        return;
+
+    }
+
+    claimedBadges.push(required);
+
+    localStorage.setItem(
+        "ruangAmbisBadges",
+        JSON.stringify(claimedBadges)
+    );
+
+    alert(
+        "🎉 Selamat!\n\n" +
+        "Kamu mendapatkan badge " +
+        badgeData[required] +
+        "!"
+    );
+
+    updateStatistics();
+
+}
+
+
+/* =========================
+   STREAK
+========================= */
+
+function getDateOnly(date) {
+
+    return new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+    );
+
+}
+
+
+function daysDifference(date1, date2) {
+
+    const oneDay =
+        1000 * 60 * 60 * 24;
+
+    return Math.round(
+        (date1 - date2) / oneDay
+    );
+
+}
+
+
+function updateStreak() {
+
+    const today =
+        getDateOnly(new Date());
+
+    const todayString =
+        today.toISOString().split("T")[0];
+
+    if (!streakData.lastOpen) {
+
+        streakData.streak = 1;
+
+        streakData.lastOpen =
+            todayString;
+
+    } else {
+
+        const lastDate =
+            new Date(
+                streakData.lastOpen
+            );
+
+        const difference =
+            daysDifference(
+                today,
+                getDateOnly(lastDate)
+            );
+
+        if (difference === 1) {
+
+            streakData.streak++;
+
+            streakData.lastOpen =
+                todayString;
+
+        } else if (difference > 1) {
+
+            streakData.streak = 1;
+
+            streakData.lastOpen =
+                todayString;
+
+        }
+
+        /* Jika difference === 0,
+           berarti hari ini sudah dihitung.
+        */
+
+    }
+
+    localStorage.setItem(
+        "ruangAmbisStreak",
+        JSON.stringify(streakData)
+    );
+
+    renderStreak();
+
+}
+
+
+function renderStreak() {
+
+    const streak =
+        streakData.streak;
+
+    const fire =
+        document.getElementById("fire");
+
+    const number =
+        document.getElementById("streakNumber");
+
+    const level =
+        document.getElementById("streakLevel");
+
+    const description =
+        document.getElementById(
+            "streakDescription"
+        );
+
+    number.textContent =
+        streak;
+
+    fire.classList.remove("active");
+
+    level.className = "";
+
+    /* Api mulai muncul setelah 3 hari */
+
+    if (streak >= 3) {
+
+        fire.classList.add("active");
+
+        if (streak >= 200) {
+
+            level.textContent =
+                "🔥 LEVEL 200 — MASTER AMBIS";
+
+            level.className =
+                "level200";
+
+            description.textContent =
+                "Streak 200 hari! Level hitam telah terbuka.";
+
+        } else if (streak >= 100) {
+
+            level.textContent =
+                "🔥 LEVEL 100 — ESTETIK";
+
+            level.className =
+                "level100";
+
+            description.textContent =
+                "100 hari konsisten. Kamu sudah masuk level estetik.";
+
+        } else if (streak >= 50) {
+
+            level.textContent =
+                "🔥 LEVEL 50 — AMBIS";
+
+            level.className =
+                "level50";
+
+            description.textContent =
+                "50 hari berturut-turut. Gila, teruskan!";
+
+        } else if (streak >= 10) {
+
+            level.textContent =
+                "🔥 LEVEL 10 — BIRU";
+
+            level.className =
+                "level10";
+
+            description.textContent =
+                "10 hari konsisten! Api biru telah terbuka.";
+
+        } else {
+
+            level.textContent =
+                "🔥 STREAK AKTIF";
+
+            description.textContent =
+                "Pertahankan streak kamu setiap hari!";
+
+        }
+
+    } else {
+
+        level.textContent =
+            "🔒 Api terkunci";
+
+        description.textContent =
+            "Buka aplikasi 3 hari berturut-turut untuk membuka api.";
+
+    }
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function scrollToBadges() {
+
+    document
+        .getElementById("badgesSection")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+    document
+        .getElementById("profileDropdown")
+        .classList.remove("show");
+
+}
+
+
+function scrollToStreak() {
+
+    document
+        .getElementById("streakSection")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+    document
+        .getElementById("profileDropdown")
+        .classList.remove("show");
+
+}
+
+
+
+function scrollToProgress() {
+    document.getElementById("progressSection").scrollIntoView({ behavior: "smooth" });
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
+renderTasks();
+
+updateStreak();
+
+</script>
+
+</body>
+</html>
